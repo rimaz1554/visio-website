@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" fill="none">
+  <defs>
+    <linearGradient id="visioContainerGrad" x1="6" y1="6" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#354B3E" />
+      <stop offset="100%" stop-color="#1E302C" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="48" height="48" rx="14" fill="url(#visioContainerGrad)" stroke="#556E59" stroke-width="1.5" />
+  <path
+    d="M15.5 28C18.5 21.8 23.2 18.8 28 18.8C32.8 18.8 37.5 21.8 40.5 28C37.5 34.2 32.8 37.2 28 37.2C23.2 37.2 18.5 34.2 15.5 28Z"
+    stroke="#61E5D3"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="28" cy="28" r="4.6" stroke="#61E5D3" stroke-width="2.5" />
+  <text
+    x="66"
+    y="37"
+    fill="#F4F7FF"
+    font-family="'Plus Jakarta Sans', system-ui, sans-serif"
+    font-size="30"
+    font-weight="800"
+    letter-spacing="-0.03em"
+  >VISIO</text>
+  <rect x="155" y="31" width="6.5" height="6.5" rx="1" fill="#61E5D3" />
+</svg>
