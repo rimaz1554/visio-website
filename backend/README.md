@@ -25,6 +25,10 @@ curl -i http://localhost:8081/api/health
 
 A successful database probe (SELECT 1) returns HTTP 200, status UP, database MySQL, mode foundation and liveInstitutionalSources 0. A failed probe returns HTTP 503 with status DOWN and database unavailable without exposing SQL errors. The mode deliberately differs from the deployed demo-and-private-pilot mode because those features have not yet been imported. This endpoint checks database connectivity, not schema completeness, camera readiness or institutional monitoring.
 
-A 404 at the root is expected. Authentication, occupancy, camera and incident endpoints remain outside this foundation. Automated tests and database validation are the next import step.
+A 404 at the root is expected. Authentication, occupancy, camera and incident endpoints remain outside this foundation. Automated health and schema tests are included.
 
 The frontend is maintained separately. This staged import does not change the live deployment.
+
+## Testing
+
+Run `mvn test` for the mocked HTTP health endpoint tests. To run the real MySQL integration test as well, export VISIO_RUN_DB_TESTS=true and point the database settings exclusively at a disposable test database. The integration test applies schema.sql and checks all four tables, the session expiry index and the HTTP health response. Never enable it against production. Run `mvn clean verify` for the full build. The backend CI workflow provisions a fresh MySQL 8.4 service with disposable CI-only credentials. CI results must be checked before merging; test inclusion alone is not proof of a passing build.
