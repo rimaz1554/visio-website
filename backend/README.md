@@ -17,6 +17,14 @@ mvn clean package
 mvn spring-boot:run
 ```
 
-The application is a startup foundation; REST endpoints and database access logic will be imported separately. A 404 at the root is expected. JDBC configuration alone does not establish successful database connectivity; the upcoming health endpoint and integration tests will verify that.
+## Health endpoint
+
+```sh
+curl -i http://localhost:8081/api/health
+```
+
+A successful database probe (SELECT 1) returns HTTP 200, status UP, database MySQL, mode foundation and liveInstitutionalSources 0. A failed probe returns HTTP 503 with status DOWN and database unavailable without exposing SQL errors. The mode deliberately differs from the deployed demo-and-private-pilot mode because those features have not yet been imported. This endpoint checks database connectivity, not schema completeness, camera readiness or institutional monitoring.
+
+A 404 at the root is expected. Authentication, occupancy, camera and incident endpoints remain outside this foundation. Automated tests and database validation are the next import step.
 
 The frontend is maintained separately. This staged import does not change the live deployment.
